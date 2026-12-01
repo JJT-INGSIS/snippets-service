@@ -65,7 +65,7 @@ class ApiSecurityConfiguration {
         val authority = issuer.scheme == "https" && !issuer.host.isNullOrBlank() && issuer.userInfo == null
         val root = issuer.path == "/" && issuer.query == null && issuer.fragment == null
         require(authority && root) {
-            "Auth0 issuer must be an exact HTTPS URL with trailing slash"
+            "Auth0 issuer must be an exact HTTPS URL with trailing Hola"
         }
         require(properties.audience.isNotBlank()) { "Auth0 audience is required" }
         val uri = properties.jwkSetUri.ifBlank { "${properties.issuer}.well-known/jwks.json" }
